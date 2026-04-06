@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon">🛒</div>
+        <span>E-Commerce Sentiment Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#teknologi">Teknologi</a>
+        <a href="#fitur">Fitur</a>
+      </nav>
+      <a href="#klasifikasi" class="btn-primary">
+        Mulai Analisis
+        <span>→</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page" id="beranda">
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span>AI-Powered Review Intelligence</span>
+        </div>
+        <h1 class="hero-title">
+          Analisis Sentimen Produk
+          <span class="hero-highlight">Shopee & Tokopedia</span> <br>
+          secara Instan
+        </h1>
+        <p class="hero-text">
+          Sistem analisis sentimen berbasis 
+          <b>Natural Language Processing</b> dan <b>Machine Learning</b> untuk mengklasifikasikan emosi 
+          pada ulasan produk e-commerce. Apakah review tersebut memiliki sentimen positif, netral, atau negatif.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#klasifikasi" class="btn-primary">Coba Sekarang</a>
+          <a href="#tentang" class="btn-ghost">Pelajari Lebih Lanjut</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-pill">
+            <span>75%+</span>
+            <span>Akurasi Model</span>
+          </div>
+          <div class="hero-pill">
+            <span>&lt; 3 dtk</span>
+            <span>Waktu Prediksi</span>
+          </div>
+          <div class="hero-pill">
+            <span>2</span>
+            <span>Platform: Shopee & Tokopedia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-blur"></div>
+          <div class="hero-card-title">
+            🧠 Sentiment Dashboard
+          </div>
+          <p style="font-size:0.82rem; opacity:.85;">
+            Lihat ringkasan sentimen produk kamu dalam satu layar: berapa banyak review
+            positif, netral, dan negatif hari ini.
+          </p>
+
+          <div class="hero-card-pills">
+            <span class="hero-card-pill">Shopee · ⭐ 4.8</span>
+            <span class="hero-card-pill">Tokopedia · ⭐ 4.6</span>
+            <span class="hero-card-pill">Realtime Update</span>
+          </div>
+
+          <div class="hero-card-body">
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.78rem;">
+      <span>Distribusi Sentimen</span>
+      <span id="last-update">Dataset</span>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+
+      <div style="flex:1;">
+        <div style="height:8px; border-radius:999px; background:rgba(255,255,255,.25); overflow:hidden; margin-bottom:5px;">
+          <div id="bar-positive" style="width:0%; height:100%; border-radius:999px; background:rgba(255,255,255,.95);"></div>
+        </div>
+        <div style="font-size:0.78rem;">Positif · <span id="val-positive">0%</span></div>
+      </div>
+
+      <div style="flex:1;">
+        <div style="height:8px; border-radius:999px; background:rgba(255,255,255,.2); overflow:hidden; margin-bottom:5px;">
+          <div id="bar-neutral" style="width:0%; height:100%; border-radius:999px; background:rgba(255,255,255,.85);"></div>
+        </div>
+        <div style="font-size:0.78rem;">Netral · <span id="val-neutral">0%</span></div>
+      </div>
+
+      <div style="flex:1;">
+        <div style="height:8px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden; margin-bottom:5px;">
+          <div id="bar-negative" style="width:0%; height:100%; border-radius:999px; background:rgba(255,255,255,.75);"></div>
+        </div>
+        <div style="font-size:0.78rem;">Negatif · <span id="val-negative">0%</span></div>
+      </div>
+
+    </div>
+  </div>
+
+
+          <div class="hero-card-footer">
+            <span>Update terakhir · 3 menit lalu</span>
+            <span style="opacity:0.9;">⚡ Live API</span>
+          </div>
+        </div>
+
+        <div class="hero-float">
+          <span style="font-size:0.9rem;">💬</span>
+          <span>“Barangnya lucu & pengiriman super cepat!”</span>
+        </div>
+        <div class="hero-bubble">
+          <span class="hero-bubble-emoji">😊</span>
+          <span>Model mendeteksi sentimen <b>positif</b>.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Kategori Sentimen</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">10k+</div>
+          <div class="stat-label">Data Ulasan Dilatih</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">&lt; 3 dtk</div>
+          <div class="stat-label">Waktu Proses per Ulasan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Marketplace Didukung</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-kicker">Tentang Sistem</span>
+        <h2 class="section-title">Baca Emosi Pelanggan, Bukan Sekadar Rating</h2>
+        <p class="section-subtitle">
+          E-Commerce Sentiment Analyzer adalah sistem analisis sentimen otomatis yang mendeteksi
+          emosi di balik ulasan produk pada Shopee dan Tokopedia dimana membantu brand
+          mengambil keputusan berbasis data, bukan perasaan semata.
+        </p>
+      </div>
+
+      <div class="card-row" style="margin-top:24px;">
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <div class="card-title">Analisis Sentimen Otomatis</div>
+          <p class="card-text">
+            Model memproses teks ulasan dan mengklasifikasikan apakah
+            sentimen pembeli bersifat <b>positif</b>, <b>netral</b>, atau
+            <b>negatif</b>.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Cepat & Efisien</div>
+          <p class="card-text">
+            Cocok untuk monitoring reputasi brand secara berkala.
+            Ratusan review bisa dianalisis dalam hitungan detik.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡</div>
+          <div class="card-title">Aman & Terpercaya</div>
+          <p class="card-text">
+            Teks ulasan hanya digunakan untuk kebutuhan analisis dan tidak
+            disimpan permanen di server.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teknologi">
+      <div class="section-header">
+        <span class="section-kicker">Teknologi</span>
+        <h2 class="section-title">Teknologi yang Digunakan</h2>
+        <p class="section-subtitle">
+          Sistem dibangun menggunakan kombinasi <b>Natural Language Processing</b>,
+          teknik <b>ekstraksi fitur teks</b>, dan algoritma <b>Machine Learning</b>
+          yang teroptimasi untuk bahasa Indonesia.
+        </p>
+      </div>
+
+      <div class="card-row">
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <div class="card-title">NLP & Preprocessing</div>
+          <p class="card-text">
+            Pembersihan teks, normalisasi slang, penghapusan stopwords,
+            dan tokenisasi untuk mengubah review menjadi bentuk yang siap
+            dianalisis model.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔎</div>
+          <div class="card-title">TF-IDF</div>
+          <p class="card-text">
+            Fitur teks diekstraksi menggunakan <b>TF-IDF </b>sehingga model bisa membedakan kata yang
+            penting dan tidak.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">Machine Learning</div>
+          <p class="card-text">
+            Algoritma <b>SVM</b>
+            digunakan sebagai model klasifikasi sentimen dengan akurasi tinggi.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;">
+        <div class="architecture">
+          <h3 class="arch-title">Arsitektur Model</h3>
+          <div class="arch-flow">
+            <div class="arch-step">
+              <span class="arch-step-label">Input Review</span>
+              <span>Teks ulasan dari Shopee / Tokopedia</span>
+              <span class="arch-arrow">➜</span>
+            </div>
+            <div class="arch-step">
+              <span class="arch-step-label">Preprocessing</span>
+              <span>Cleaning, normalisasi, stopwords</span>
+              <span class="arch-arrow">➜</span>
+            </div>
+            <div class="arch-step">
+              <span class="arch-step-label">Ekstraksi Fitur</span>
+              <span>TF-IDF</span>
+              <span class="arch-arrow">➜</span>
+            </div>
+            <div class="arch-step">
+              <span class="arch-step-label">Model ML</span>
+              <span>SVM</span>
+              <span class="arch-arrow">➜</span>
+            </div>
+            <div class="arch-step">
+              <span class="arch-step-label">Output Sentimen</span>
+              <span>Label & skor probabilitas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="section-header">
+        <span class="section-kicker">Fitur</span>
+        <h2 class="section-title">Fitur Unggulan</h2>
+        <p class="section-subtitle">
+          Dibangun untuk memudahkan kamu memonitor feedback pelanggan,
+          baik untuk satu produk maupun seluruh katalog toko.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">⬆</div>
+          <div class="card-title">Analisis Instan Satu Kalimat</div>
+          <p class="card-text">
+            Masukkan satu ulasan dari Shopee atau Tokopedia, 
+            dan sistem akan langsung mengidentifikasi emosinya secara otomatis.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Hasil Instan</div>
+          <p class="card-text">
+            Hasil klasifikasi dan emoticon sentimen ditampilkan kurang dari
+            3 detik setelah data diterima.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Confidence Score</div>
+          <p class="card-text">
+            Setiap prediksi dilengkapi persentase Confidence Score sehingga kamu
+            bisa menilai seberapa yakin model terhadap keputusannya.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧩</div>
+          <div class="card-title">Integrasi Fleksibel</div>
+          <p class="card-text">
+            Desain template siap disambungkan ke backend Python / API model
+            yang sudah kamu latih di luar aplikasi web ini.
+          </p>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:40px;">
+        <div class="section-header" style="margin-bottom:16px;">
+          <span class="section-kicker">Platform</span>
+          <h2 class="section-title" style="font-size:1.3rem;">Marketplace yang Didukung</h2>
+        </div>
+        <div class="platforms">
+          <div class="platform-card">
+            <div class="platform-header">
+              <span class="platform-name">Shopee</span>
+              <span class="platform-badge">Orange Zone</span>
+            </div>
+            <p class="platform-text">
+              Ambil ulasan produk dari Shopee dan analisis sentimennya
+              untuk melihat seberapa puas pembeli terhadap toko kamu.
+            </p>
+          </div>
+          <div class="platform-card">
+            <div class="platform-header">
+              <span class="platform-name">Tokopedia</span>
+              <span class="platform-badge">Green Zone</span>
+            </div>
+            <p class="platform-text">
+              Monitor feedback konsumen Tokopedia untuk menjaga rating
+              dan respon cepat terhadap komplain negatif.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="klasifikasi">
+      <div class="section-header">
+        <span class="section-kicker">Klasifikasi AI</span>
+        <h2 class="section-title">Klasifikasi Sentimen Ulasan</h2>
+        <p class="section-subtitle">
+          Ketik ulasan untuk melihat bagaimana model menilai
+          sentimen pelanggan dan menampilkannya dalam bentuk emoji yang intuitif.
+        </p>
+      </div>
+
+      <div class="classify-layout">
+        <div class="upload-card">
+          <div class="upload-header">Tulis Ulasan Anda</div>
+          <p class="upload-subtext">
+            Masukkan ulasan produk di bawah ini untuk analisis sentimen instan.
+          </p>
+
+          <textarea
+            class="upload-textarea"
+            id="single-review"
+            placeholder="Contoh: &quot;Barangnya bagus banget, pengiriman juga super cepat. Bakal repeat order!&quot;"></textarea>
+
+          <div class="upload-footer">
+            <p class="upload-footnote">
+              Mode cepat: <span>1 ulasan</span> · kategori sentimen + emoji
+            </p>
+            <button class="btn-primary" id="btn-analyze">
+              Analisis Sekarang
+            </button>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <div>
+              <div class="result-title">Hasil Sentimen</div>
+              <div style="font-size:0.75rem; opacity:0.75;">Preview tampilan hasil untuk 1 ulasan</div>
+            </div>
+            <div class="result-badge">
+              <span>AI Sentiment Engine</span>
+            </div>
+          </div>
+
+          <div class="result-main">
+            <div class="result-emoji" id="sentiment-emoji">
+              😊
+            </div>
+            <div class="result-text-main">
+              <div class="result-label" id="sentiment-label">Positif</div>
+              <!-- <div class="result-score">
+                Confidence Score:
+                <span id="sentiment-score">0.93</span>
+              </div> -->
+              <p class="result-detail" id="sentiment-description">
+                Pelanggan merasa sangat puas dengan produk dan pengalaman belanja.
+              </p>
+            </div>
+          </div>
+
+          <div class="result-tags" id="sentiment-tags">
+            <span class="result-tag">#puas</span>
+            <span class="result-tag">#pengiriman-cepat</span>
+            <span class="result-tag">#rekomendasi</span>
+          </div>
+
+          <p class="result-foot">
+            *Hasil bersifat informatif dan tidak menggantikan keputusan bisnis
+            secara menyeluruh. Gunakan bersama metrik lain seperti rating dan
+            jumlah pesanan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2025 Sentimentify AI · Analisis Sentimen E-Commerce.</span>
+      <div class="footer-links">
+        <span>Menu: Beranda · Tentang · Teknologi · Fitur · Klasifikasi</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function updateSentimentUI(label, score) {
+      const emojiEl = document.getElementById("sentiment-emoji");
+      const labelEl = document.getElementById("sentiment-label");
+      const scoreEl = document.getElementById("sentiment-score");
+      const descEl = document.getElementById("sentiment-description");
+      const tagsEl = document.getElementById("sentiment-tags");
+
+      let emoji = "😐";
+      let desc = "";
+      let tags = [];
+
+      if (label === "positif") {
+        emoji = "😊";
+        desc = "Pelanggan menunjukkan kepuasan terhadap produk maupun layanan.";
+        tags = ["#puas", "#rekomendasi", "#experience-bagus"];
+      } else if (label === "negatif") {
+        emoji = "😡";
+        desc = "Ulasan mengindikasikan kekecewaan atau pengalaman buruk.";
+        tags = ["#komplain", "#perlu-perbaikan", "#respon-cepat"];
+      } else {
+        label = "netral";
+        emoji = "😐";
+        desc = "Pelanggan bersikap netral, cenderung deskriptif tanpa emosi kuat.";
+        tags = ["#netral", "#informasi", "#butuh-konteks"];
+      }
+
+      emojiEl.textContent = emoji;
+      labelEl.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+      scoreEl.textContent = score.toFixed(2);
+      descEl.textContent = desc;
+
+      tagsEl.innerHTML = "";
+      tags.forEach(t => {
+        const span = document.createElement("span");
+        span.className = "result-tag";
+        span.textContent = t;
+        tagsEl.appendChild(span);
+      });
+    }
+
+    document.getElementById("btn-analyze").addEventListener("click", function () {
+      const text = document.getElementById("single-review").value.trim();
+      if (!text) {
+        alert("Tulis dulu satu ulasan untuk dianalisis 🙂");
+        return;
+      }
+
+    
+      let label = "netral";
+      if (text.toLowerCase().includes("jelek") || text.toLowerCase().includes("parah")) {
+        label = "negatif";
+      } else if (text.toLowerCase().includes("bagus") ||
+        text.toLowerCase().includes("mantap") ||
+        text.toLowerCase().includes("puas")) {
+        label = "positif";
+      }
+
+
+      const score = label === "positif" ? 0.92 : label === "negatif" ? 0.88 : 0.65;
+      updateSentimentUI(label, score);
+    });
+  </script>
+</body>
+</html>
